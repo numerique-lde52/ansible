@@ -113,16 +113,16 @@ hpg32:
 
 thinkpads:
   hosts:
-    # thinkpad03:
-    #   ansible_user: utilisateur
-    #   ansible_host: 192.168.1.203
-
-    t420:
+    p14s:
       ansible_user: daja
-      ansible_host: 192.168.15.103
+      ansible_host: 192.168.15.122
+
+    # t420:
+    #   ansible_user: daja
+    #   ansible_host: 192.168.15.103
 
   vars:
-    target_user: daja
+    target_user: utilisateur
 
 
 

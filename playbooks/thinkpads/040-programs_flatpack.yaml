@@ -16,8 +16,10 @@
   become: yes
 
   tasks:
-    - name: Install freecad
+    - name: Install soft from flathub
       flatpak:
-        name: org.freecad.FreeCAD
+        name: 
+          - org.freecad.FreeCAD
+          - com.rustdesk.RustDesk
 
         state: present

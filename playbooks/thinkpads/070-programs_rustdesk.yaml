@@ -18,51 +18,58 @@
 
   tasks:
 
-    - name: Uninstall previous versions
-      apt:
-        name: rustdesk
-        state: absent
 
-    - name: check latest rustdesk
-      uri:
-        url: https://api.github.com/repos/rustdesk/rustdesk/releases/latest
-        return_content: true
+    ############################
+    ## Obsolete
+    ## Install from a deb
+    ## Now made from repository
+    ############################
 
-      register: rustdesk_latest
+    # - name: Uninstall previous versions
+    #   apt:
+    #     name: rustdesk
+    #     state: absent
 
-    - name: "Getting rustdesk {{ rustdesk_latest.json.tag_name }} infos"
-      loop: "{{ rustdesk_latest.json.assets }}"
-      when: "'-x86_64.deb' in item.name"
-      set_fact:
-        rustdesk_latest_deb_local_path: "{{target_file_path + item.name }}"
-        rustdesk_latest_deb_url: "{{ item.browser_download_url }}"
+    # - name: check latest rustdesk
+    #   uri:
+    #     url: https://api.github.com/repos/rustdesk/rustdesk/releases/latest
+    #     return_content: true
 
-    - name: "print file local path"
-      debug:
-        var: rustdesk_latest_deb_local_path
+    #   register: rustdesk_latest
 
-    - name: "print file url"
-      debug:
-        var: rustdesk_latest_deb_url
+    # - name: "Getting rustdesk {{ rustdesk_latest.json.tag_name }} infos"
+    #   loop: "{{ rustdesk_latest.json.assets }}"
+    #   when: "'-x86_64.deb' in item.name"
+    #   set_fact:
+    #     rustdesk_latest_deb_local_path: "{{target_file_path + item.name }}"
+    #     rustdesk_latest_deb_url: "{{ item.browser_download_url }}"
 
-    - name : "Download deb"
-      get_url:
-        url: "{{ rustdesk_latest_deb_url }}"
-        dest: "{{ target_file_path }}"
-        owner: "{{ target_user }}"
-        group: "{{ target_user }}"
+    # - name: "print file local path"
+    #   debug:
+    #     var: rustdesk_latest_deb_local_path
+
+    # - name: "print file url"
+    #   debug:
+    #     var: rustdesk_latest_deb_url
+
+    # - name : "Download deb"
+    #   get_url:
+    #     url: "{{ rustdesk_latest_deb_url }}"
+    #     dest: "{{ target_file_path }}"
+    #     owner: "{{ target_user }}"
+    #     group: "{{ target_user }}"
       
-    - name: Install rustdesk .deb package
-      apt:
-        deb: "{{ rustdesk_latest_deb_local_path }}"
-        state: present
+    # - name: Install rustdesk .deb package
+    #   apt:
+    #     deb: "{{ rustdesk_latest_deb_local_path }}"
+    #     state: present
 
-    - name: remove deb archive
-      file:
-        path: "{{ rustdesk_latest_deb_local_path }}"
-        state: absent
+    # - name: remove deb archive
+    #   file:
+    #     path: "{{ rustdesk_latest_deb_local_path }}"
+    #     state: absent
 
-    - name : remove rustdesk service autostart
-      file: 
-        path: /etc/systemd/system/multi-user.target.wants/rustdesk.service
-        state: absent
+    # - name : remove rustdesk service autostart
+    #   file: 
+    #     path: /etc/systemd/system/multi-user.target.wants/rustdesk.service
+    #     state: absent

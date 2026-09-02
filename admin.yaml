@@ -118,17 +118,16 @@ hpg32:
     ansible_ssh_pass: a
     ansible_ssh_public_key_file: /.ssh/rsa_ansible_ligue.pub
 
-
 thinkpads:
   hosts:
 
-    # thinkpad03:
-    #   ansible_user: utilisateur
-    #   ansible_host: 192.168.1.11
-
-    t420:
+    p14s:
       ansible_user: daja
-      ansible_host: 192.168.15.103
+      ansible_host: 192.168.15.122
+
+    # t420:
+    #   ansible_user: daja
+    #   ansible_host: 192.168.15.103
 
   vars:
     ansible_become_method: sudo

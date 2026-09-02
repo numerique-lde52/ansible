@@ -18,6 +18,20 @@
   become: yes
 
   tasks:
-    - name: firmware update with fwupd
+    - name: Refresh fwupd metadata
+      command: fwupdmgr refresh --force
+      changed_when: false
+      register: command_output
 
-    - name: Install network printers
+    - debug: msg="Refresh fwupd metadata {{ command_output.stdout_lines }}"
+
+    - name: Update system firmware via fwupd
+      command: fwupdmgr update -y
+      register: fwupd_update
+      changed_when: "'No upgrades for' not in fwupd_update.stdout"
+      register: command_output
+
+    - debug: msg="Update system firmware via fwupd {{ command_output.stdout_lines }}"
+
+      
+        

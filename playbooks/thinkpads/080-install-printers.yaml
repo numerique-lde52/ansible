@@ -1,0 +1,21 @@
+---
+#
+# Install printers drivers
+#
+#
+#************** WORK IN PROGRESS ****************
+#
+#
+# invoque with :
+# ansible-playbook -i admin.yaml playbooks/thinkpads/080-install-printers.yaml
+#
+- name: Install printers drivers
+
+# CHANGE THIS IF NECESSARY
+#        vvvvvvvv
+  hosts: thinkpads
+
+  become: yes
+
+  tasks:
+    - name: Install printers drivers

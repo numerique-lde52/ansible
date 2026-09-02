@@ -1,0 +1,7 @@
+deb https://ftp.crifo.org/mint-packages gigi main upstream import backport 
+
+deb http://apt.tetaneutral.net/debian trixie main contrib non-free non-free-firmware
+deb http://apt.tetaneutral.net/debian trixie-updates main contrib non-free non-free-firmware
+deb http://security.debian.org/ trixie-security main contrib non-free non-free-firmware
+
+deb http://apt.tetaneutral.net/debian trixie-backports main contrib non-free non-free-firmware

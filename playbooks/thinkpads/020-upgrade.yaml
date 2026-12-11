@@ -48,13 +48,33 @@
         force_apt_get: yes
         lock_timeout: 60
 
-    # - name: Update all snap packages
-    #   command: snap refresh
-      
     - name: Remove dependencies that are no longer required
       apt:
         autoremove: yes
         purge: true        
+
+    - name: Update Flatpaks appstream
+      command: flatpak update --appstream
+      changed_when: false
+
+    - name: Update Flatpaks
+      command: flatpak update --assumeyes
+      register: flatpak_update
+      changed_when: |-
+        "Nothing to do" not in flatpak_update.stdout
+
+    - name: Refresh firmware metadata
+      ansible.builtin.command: fwupdmgr refresh --force
+      become: true
+      changed_when: false
+
+    - name: Update device firmware
+      ansible.builtin.command: fwupdmgr --assume-yes update
+      become: true
+      register: fwupd_result
+      changed_when: fwupd_result.rc == 0
+      failed_when: fwupd_result.rc not in [0, 2]
+
 
     - name: Check if a reboot is needed on all servers
       register: reboot_required_file

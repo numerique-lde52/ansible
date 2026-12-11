@@ -22,6 +22,7 @@
         name:
             - backintime-qt # sauvegarde
             - btop # moniteur système
+            - qdiskinfo # analyse santé disk
             - chromium # web browser
             - dconf-editor # GUI for GNOME desktop environment configuration
             - dupeguru # file duplicates search
